@@ -1,5 +1,6 @@
 // Generator strony i PDF-ów: npm run build (wynik w folderze docs/)
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import QRCode from 'qrcode';
@@ -46,6 +47,8 @@ async function a5Pages(r, prefix, pageNo) {
 }
 
 // ── szkielet HTML ──
+// numer wersji w adresach stylów i skryptów: nowa strona nigdy nie dostanie starych plików z pamięci przeglądarki
+const VER = crypto.createHash('md5').update(['style.css', 'a5.css', 'app.js', 'my.js'].map(f => fs.readFileSync(path.join(SRC, f), 'utf8')).join('')).digest('hex').slice(0, 8);
 const layout = ({ title, prefix, body, slug = '', extra = '', script = true }) => `<!DOCTYPE html>
 <html lang="pl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,15 +57,15 @@ const layout = ({ title, prefix, body, slug = '', extra = '', script = true }) =
 <link rel="apple-touch-icon" href="${prefix}assets/icon-192.png">
 <link rel="manifest" href="${prefix}manifest.webmanifest">
 <link rel="stylesheet" href="${prefix}assets/fonts.css">
-<link rel="stylesheet" href="${prefix}assets/style.css">
-<link rel="stylesheet" href="${prefix}assets/a5.css">
+<link rel="stylesheet" href="${prefix}assets/style.css?v=${VER}">
+<link rel="stylesheet" href="${prefix}assets/a5.css?v=${VER}">
 <style>@media print { @page { margin: 0 } body { background: #fff; padding: 0; margin: 0; min-height: 0 } body > *:not(.print-root) { display: none !important } .print-root { display: block !important } }</style>${extra}
 </head>
 <body data-slug="${slug}">
 ${body}
 ${script ? `<script>window.KD=${JSON.stringify({ site: CONFIG.title, prefix, categories: categories.map(({ id, name }) => ({ id, name })) })}</script>
-<script src="${prefix}assets/my.js" defer></script>
-<script src="${prefix}assets/app.js" defer></script>` : ''}
+<script src="${prefix}assets/my.js?v=${VER}" defer></script>
+<script src="${prefix}assets/app.js?v=${VER}" defer></script>` : ''}
 </body></html>`;
 
 const menubar = home => `<nav class="menubar"><a href="${home || './'}">♥ ${esc(CONFIG.title)}</a><span class="right">smacznego ♥</span></nav>`;
