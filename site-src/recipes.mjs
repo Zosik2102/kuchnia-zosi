@@ -1,5 +1,5 @@
 // Twoje przepisy. Nowy przepis = nowy obiekt w tablicy `recipes`, potem: npm run build
-// Pola opcjonalne: image (nazwa pliku z site-src/img bez .jpg), photo ({ credit, url }), source ({ url, name }), origin, servings, tips.
+// Pola opcjonalne: image (nazwa pliku z site-src/img bez .jpg), source ({ url, name }), origin, servings, tips.
 
 export const categories = [
   { id: 'sniadania', name: 'Śniadania' },
@@ -17,7 +17,7 @@ export const recipes = [
     category: 'slodkie',
     time: 'ok. 2,5 godz.',
     image: 'cynamonki',
-    photo: { credit: 'EvelynGiggles, CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Iced_cinnamon_rolls.jpg' },
+    source: { url: 'oryginaly/cynamonki.pdf', name: 'PDF' },
     intro: 'Drożdżowe bułeczki z cynamonowym nadzieniem i polewą z serka śmietankowego.',
     ingredients: [
       { group: 'Ciasto', items: ['100 g masła', '380 ml mleka', '100 g białego cukru', '30 g świeżych drożdży', '2 jajka', '750 g mąki tortowej (np. extra Basia)', '100 g śmietanki 30% (do polania przed pieczeniem)'] },
@@ -47,7 +47,7 @@ export const recipes = [
     origin: 'Przepis Babci Danki',
     time: 'ok. 30 min + studzenie',
     image: 'wafelki',
-    photo: { credit: 'Technobulka, CC BY', url: 'https://commons.wikimedia.org/w/index.php?curid=73618001' },
+    source: { url: 'oryginaly/wafelki-babci-danki.pdf', name: 'PDF' },
     intro: 'Wafle przekładane domową masą kakaowo-kawową.',
     ingredients: [
       { group: null, items: ['wafle', '½ szklanki mleka', '1 szklanka cukru', '1 cukier waniliowy', '½ kostki margaryny Kasia (lub masła)', '1 łyżka kakao', '1 łyżka kawy rozpuszczalnej', '2 szklanki mleka w proszku', 'łyżka dżemu, powideł lub marmolady (opcjonalnie)'] },
@@ -64,29 +64,28 @@ export const recipes = [
     slug: 'chlebek-bananowy',
     title: 'Chlebek bananowy',
     category: 'slodkie',
-    servings: 'keksówka ok. 25 × 9 cm',
+    servings: 'keksówka ok. 25 × 9 × 7 cm',
     time: '15 min + 1 godz. pieczenia',
     image: 'chlebek-bananowy',
-    photo: { credit: 'AniaGotuje.pl', url: 'https://aniagotuje.pl/przepis/chlebek-bananowy' },
-    intro: 'Wilgotne ciasto z bardzo dojrzałych bananów, bez miksera.',
+    intro: 'Wilgotne ciasto z bardzo dojrzałych bananów, mikser nie jest konieczny.',
     ingredients: [
-      { group: 'Ciasto', items: ['3 duże, dojrzałe banany (ok. 350 g po rozgnieceniu, czyli 1,5 szklanki)', '1,5 szklanki mąki pszennej (240 g)', 'ok. 70 g masła (1/3 kostki) lub tyle samo oleju', '½ szklanki drobnego cukru (ok. 130 g)', '1 bardzo duże jajko lub 2 małe', '1 łyżeczka sody oczyszczonej', 'szczypta soli'] },
-      { group: 'Do formy i na wierzch', items: ['tłuszcz i bułka tarta do formy', '1 banan przekrojony wzdłuż (opcjonalnie)'] },
+      { group: 'Ciasto', items: ['3 duże, dojrzałe banany (ok. 350 g po rozgnieceniu, czyli 1,5 szklanki)', 'ok. 70 g masła (1/3 kostki) lub tyle samo oleju', '1 bardzo duże jajko lub 2 małe', '½ szklanki drobnego cukru (ok. 130 g)', '1,5 szklanki mąki pszennej (240 g)', 'szczypta soli', '1 łyżeczka sody oczyszczonej'] },
+      { group: 'Do formy i dodatki', items: ['papier do pieczenia', '1 banan przekrojony wzdłuż (opcjonalnie)', 'orzechy (opcjonalnie)', '1 łyżka kakao (opcjonalnie)', '1 łyżka cynamonu (opcjonalnie)'] },
     ],
     steps: [
       'Nagrzej piekarnik do 170°C (góra-dół).',
       'Rozgnieć banany widelcem w misce. Drobne grudki mogą zostać.',
       'Rozpuść masło i dodaj lekko ciepłe do bananów. Wymieszaj.',
-      'W osobnej misce roztrzep widelcem jajko z cukrem i połącz z masą bananową.',
-      'Przesiej mąkę z solą i sodą, dodaj do mokrych składników.',
+      'W osobnej misce roztrzep widelcem lub mikserem jajko z cukrem i połącz z masą bananową.',
+      'Przesiej mąkę z solą i sodą i dodaj do mokrych składników.',
       'Wymieszaj łyżką lub szpatułką na ciasto gęstsze niż budyń.',
-      'Przełóż do keksówki wysmarowanej tłuszczem i obsypanej bułką tartą. Na wierzchu możesz ułożyć przekrojonego banana.',
+      'Przełóż do keksówki wyłożonej papierem do pieczenia. Na wierzchu możesz ułożyć przekrojonego banana.',
       'Piecz na środkowej półce 55–60 minut. Około 50. minuty sprawdź patyczkiem: suchy oznacza, że ciasto jest gotowe.',
       'Uchyl drzwiczki piekarnika, po ok. 10 minutach otwórz szerzej, po chwili wyjmij ciasto i przestudź na kratce.',
     ],
     tips: [
       'Im dojrzalsze banany, tym lepiej.',
-      'Możesz dodać cynamon, łyżeczkę kakao albo posiekane orzechy włoskie lub pekan.',
+      'Orzechy (np. włoskie lub pekan), kakao i cynamon to opcjonalne dodatki do ciasta.',
       'Przechowuj owinięte w papier i włożone do torebki, do 3 dni.',
     ],
     source: { url: 'https://aniagotuje.pl/przepis/chlebek-bananowy', name: 'AniaGotuje.pl' },

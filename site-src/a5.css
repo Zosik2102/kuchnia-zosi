@@ -28,7 +28,8 @@
 .a5 ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 5.4mm; height: 5.4mm; border: .35mm solid var(--ink); background: var(--soft); display: grid; place-items: center; font: 1.15em/1 'VT323', monospace; }
 .a5 .tipbox { border: .35mm dashed var(--ink); background: var(--soft); padding: 2mm 3mm; margin-top: 1mm; }
 .a5 .tipbox ul { margin: .5mm 0 0; padding-left: 4mm; }
-.a5 .notes { flex: 1 1 0; min-height: 0; margin-top: 3mm; background: repeating-linear-gradient(transparent 0 6.4mm, rgba(90,46,60,.3) 6.4mm 6.7mm); }
+.a5 .notes { flex: 1 1 0; min-height: 0; margin-top: 3mm; overflow: hidden; }
+.a5 .notes i { display: block; height: 6.7mm; border-bottom: .3mm solid #cdbfc4; }
 .a5 .foot { flex: none; display: flex; align-items: center; gap: 3mm; padding-top: 2.5mm; font: 1.05em 'VT323', monospace; }
 .a5 .foot .qr { width: 14mm; height: 14mm; flex: none; }
 .a5 .foot .qr svg { width: 100%; height: 100%; display: block; }
@@ -50,12 +51,10 @@
 
 /* czarno-biały: paski i przyciski okienek też bez koloru */
 .m-eco .a5 { --plum: #000; --rose: #000; }
-.m-eco .a5 .notes { background: repeating-linear-gradient(transparent 0 6.4mm, rgba(0,0,0,.3) 6.4mm 6.7mm); }
+.m-eco .a5 .notes i { border-color: #bbb; }
 .a5.cover .siteqr { width: 32mm; height: 32mm; margin-top: 9mm; }
 .a5.cover .siteqr svg { width: 100%; height: 100%; display: block; }
 .a5.cover p.small { font-size: 1.15em; margin-top: 2mm; }
-.a5 .photo { margin-bottom: .5mm; }
-.a5 .credit { font: .85em 'VT323', monospace; text-align: right; margin-bottom: 2mm; }
-.m-eco .a5 .credit { display: none; }
 .a5 ul.ings li::before { top: calc(.5mm + .32em); width: .72em; height: .72em; }
 .a5 .photo.low { height: 34mm; }
+.a5 .bar span::before, .a5 .bar span::after { height: 1.2mm; background: none; border-top: .25mm solid var(--rose, #9e6876); border-bottom: .25mm solid var(--rose, #9e6876); }
