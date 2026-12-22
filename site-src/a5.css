@@ -1,0 +1,56 @@
+/* Strony A5 do druku (pojedyncze przepisy i cała książka). Tryby na .print-root: m-color, m-eco. */
+.a5 { --ink: #5a2e3c; --accent: #cfa0ab; --soft: #eddae2;
+  width: 148mm; height: 210mm; box-sizing: border-box; padding: 8mm 9mm; position: relative; overflow: hidden;
+  background: #fff; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: var(--fs-color, 10.5pt); line-height: 1.4;
+  display: flex; flex-direction: column; }
+.m-eco .a5 { --ink: #000; --accent: #fff; --soft: #fff; font-size: var(--fs-eco, 10.5pt); }
+.a5 .frame { flex: 1; min-height: 0; display: flex; flex-direction: column; border: .5mm solid var(--ink); }
+.a5 .bar { flex: none; display: flex; align-items: center; gap: 2mm; padding: 1.2mm 2mm; border-bottom: .5mm solid var(--ink); background: var(--accent); font: 12pt 'VT323', monospace; }
+.a5 .bar::before { content: ''; width: 2.8mm; height: 2.8mm; border: .4mm solid var(--ink); background: #fff; }
+.a5 .bar span { margin-left: auto; margin-right: auto; }
+.a5 .in { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4mm 5mm 3mm; }
+.a5 h1 { font: italic 500 2em/1.08 'Lora', serif; margin: 0 0 2mm; }
+.a5.p2 h1 { font-size: 1.4em; }
+.a5 h2 { font: 600 1.2em 'Lora', serif; margin: 0 0 1.5mm; }
+.a5 h3 { font: 1.15em 'VT323', monospace; text-transform: uppercase; margin: 2.2mm 0 .5mm; }
+.a5 .tags { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-bottom: 3mm; }
+.a5 .tags span { font: 1.1em 'VT323', monospace; border: .35mm solid var(--ink); border-radius: 99mm; padding: 0 2.5mm; background: var(--soft); }
+.a5 .photo { flex: none; height: 56mm; margin-bottom: 3mm; border: .4mm solid var(--ink); }
+.a5 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-eco .a5 .photo { display: none; }
+.a5 .body { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.a5 .intro { font-style: italic; margin: 0 0 3mm; }
+.a5 ul.ings { list-style: none; margin: 0; padding: 0; }
+.a5 ul.ings li { position: relative; padding: .5mm 0 .5mm 5.5mm; }
+.a5 ul.ings li::before { content: ''; position: absolute; left: .2mm; top: 1.3mm; width: 2.8mm; height: 2.8mm; border: .35mm solid var(--ink); }
+.a5 ol { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.a5 ol li { counter-increment: s; position: relative; padding: 0 0 2.2mm 8mm; }
+.a5 ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 5.4mm; height: 5.4mm; border: .35mm solid var(--ink); background: var(--soft); display: grid; place-items: center; font: 1.15em/1 'VT323', monospace; }
+.a5 .tipbox { border: .35mm dashed var(--ink); background: var(--soft); padding: 2mm 3mm; margin-top: 1mm; }
+.a5 .tipbox ul { margin: .5mm 0 0; padding-left: 4mm; }
+.a5 .notes { flex: 1 1 0; min-height: 0; margin-top: 3mm; background: repeating-linear-gradient(transparent 0 6.4mm, rgba(90,46,60,.3) 6.4mm 6.7mm); }
+.a5 .foot { flex: none; display: flex; align-items: center; gap: 3mm; padding-top: 2.5mm; font: 1.05em 'VT323', monospace; }
+.a5 .foot .qr { width: 14mm; height: 14mm; flex: none; }
+.a5 .foot .qr svg { width: 100%; height: 100%; display: block; }
+.a5 .foot .pg { margin-left: auto; }
+
+.a5.cover .in { align-items: center; justify-content: center; text-align: center; }
+.a5.cover h1 { font-size: 3.6em; }
+.a5.cover .big { width: 48mm; margin-bottom: 6mm; }
+.m-eco .a5.cover .big { filter: grayscale(1); }
+.a5.cover p { font: 1.5em 'VT323', monospace; margin: 3mm 0 0; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { display: flex; gap: 2mm; padding: .8mm 0; }
+.toc li i { flex: 1; border-bottom: .4mm dotted var(--ink); transform: translateY(-1.2mm); }
+
+/* arkusz A4 poziomo = dwie strony A5 */
+.sheet { width: 297mm; height: 210mm; display: flex; overflow: hidden; }
+.sheet .a5 + .a5 { border-left: .25mm dashed #999; }
+.a5, .a5 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* czarno-biały: paski i przyciski okienek też bez koloru */
+.m-eco .a5 { --plum: #000; --rose: #000; }
+.m-eco .a5 .notes { background: repeating-linear-gradient(transparent 0 6.4mm, rgba(0,0,0,.3) 6.4mm 6.7mm); }
+.a5.cover .siteqr { width: 32mm; height: 32mm; margin-top: 9mm; }
+.a5.cover .siteqr svg { width: 100%; height: 100%; display: block; }
+.a5.cover p.small { font-size: 1.15em; margin-top: 2mm; }
