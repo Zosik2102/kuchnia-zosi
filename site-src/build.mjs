@@ -58,16 +58,19 @@ const layout = ({ title, prefix, body, slug = '', extra = '', script = true }) =
 </head>
 <body data-slug="${slug}">
 ${body}
-${script ? `<script src="${prefix}assets/app.js" defer></script>` : ''}
+${script ? `<script>window.KD=${JSON.stringify({ site: CONFIG.title, prefix, categories: categories.map(({ id, name }) => ({ id, name })) })}</script>
+<script src="${prefix}assets/my.js" defer></script>
+<script src="${prefix}assets/app.js" defer></script>` : ''}
 </body></html>`;
 
 const menubar = home => `<nav class="menubar"><a href="${home || './'}">♥ ${esc(CONFIG.title)}</a><a href="${home}#przepisy">Przepisy</a><a href="${home}#druk">Druk</a><span class="right opt">smacznego ♥</span></nav>`;
-const taskbar = home => `<div class="taskbar"><a class="start" href="${home || './'}">♥ start</a><span id="clock"></span></div>`;
+const taskbar = home => `<div class="taskbar"><a class="start" href="${home || './'}">♥ start</a><a class="add" href="${home}dodaj/">+ Dodaj przepis</a><span id="clock"></span></div>`;
 
 function indexPage() {
   const folders = [{ id: 'all', name: 'Wszystko' }, ...categories].map(c => {
     const n = c.id === 'all' ? recipes.length : recipes.filter(r => r.category === c.id).length;
-    return `<button class="folder" data-f="${c.id}" aria-pressed="${c.id === 'all'}">${folderIcon}<span>${esc(c.name)} (${n})</span></button>`;
+    const hide = !n && !['all', 'dania-glowne'].includes(c.id);
+    return `<button class="folder"${hide ? ' hidden' : ''} data-f="${c.id}" aria-pressed="${c.id === 'all'}">${folderIcon}<span>${esc(c.name)} (${n})</span></button>`;
   }).join('');
   const cards = ordered.map(r => `<a class="card" data-cat="${r.category}" href="przepis/${r.slug}/"><div class="ph">${r.image ? `<img src="img/${r.slug}.jpg" alt="" loading="lazy">` : heart('c-' + r.slug)}</div>
     <div class="tx"><h3>${esc(r.title)}</h3><div class="meta">${esc(catName(r.category))} · ${esc(r.time)}</div></div></a>`).join('');
@@ -106,6 +109,32 @@ async function recipePages() {
     const dir = path.join(OUT, 'przepis', r.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), layout({ title: `${r.title} · ${CONFIG.title}`, prefix, body, slug: r.slug }));
+  }
+}
+
+// ── własne przepisy: formularz i strona podglądu (treść wypełnia my.js) ──
+function ownPages() {
+  const prefix = '../';
+  const field = (label, name, extra = '') => `<label>${label}<input name="${name}" ${extra}></label>`;
+  const form = `<form id="form" class="in" novalidate>
+    <h1 id="heading">Dodaj przepis</h1>
+    <p class="note">Przepis zapisze się tylko na tym urządzeniu, w tej przeglądarce. Inni go nie zobaczą.</p>
+    ${field('Tytuł', 'title', 'required')}
+    <label>Kategoria<select name="category">${categories.map(c => `<option value="${c.id}"${c.id === 'slodkie' ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+    <label>Opis<textarea name="intro" rows="2"></textarea></label>
+    <div class="three">${field('Czas', 'time', 'placeholder="np. 30 min"')}${field('Porcje / forma', 'servings', 'placeholder="np. 4 porcje"')}${field('Skąd przepis', 'origin', 'placeholder="np. od babci"')}</div>
+    <label>Zdjęcie<input type="file" id="photo" accept="image/*"></label><div id="preview"></div><button type="button" class="more" id="nophoto" hidden>usuń zdjęcie</button>
+    <h2>Składniki</h2><div id="groups"></div><button type="button" class="more" id="add-group">+ kategoria składników</button>
+    <h2>Przygotowanie</h2><div id="steps"></div><button type="button" class="more" id="add-step">+ punkt</button>
+    <h2>Wskazówki</h2><div id="tips"></div><button type="button" class="more" id="add-tip">+ wskazówka</button>
+    ${field('Źródło (link, opcjonalnie)', 'source', 'type="url" placeholder="https://..."')}
+    <p id="error" role="alert"></p>
+    <button class="btn" type="submit">Zapisz przepis</button>
+  </form>`;
+  for (const [dir, title, main] of [['dodaj', 'Dodaj przepis', win('nowy_przepis.doc', form, 'form-win')], ['moj', 'Mój przepis', '<div id="mine"></div>']]) {
+    fs.mkdirSync(path.join(OUT, dir), { recursive: true });
+    const body = `${menubar(prefix)}<main class="wrap">${main}</main>${taskbar(prefix)}${dir === 'moj' ? '<div class="print-root m-color"></div>' : ''}`;
+    fs.writeFileSync(path.join(OUT, dir, 'index.html'), layout({ title: `${title} · ${CONFIG.title}`, prefix, body }));
   }
 }
 
@@ -177,7 +206,7 @@ function assets() {
   }
   fs.writeFileSync(path.join(OUT, 'assets/fonts.css'), css);
   fs.cpSync(path.join(SRC, 'oryginaly'), path.join(OUT, 'oryginaly'), { recursive: true });
-  for (const f of ['style.css', 'a5.css', 'app.js']) fs.copyFileSync(path.join(SRC, f), path.join(OUT, 'assets', f));
+  for (const f of ['style.css', 'a5.css', 'app.js', 'my.js']) fs.copyFileSync(path.join(SRC, f), path.join(OUT, 'assets', f));
 }
 
 async function images() {
@@ -209,6 +238,7 @@ await images();
 indexPage();
 await books(); // najpierw książka: ustala rozmiary czcionek
 await recipePages();
+ownPages();
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 pwa();
 console.log('OK: przepisów', recipes.length);
