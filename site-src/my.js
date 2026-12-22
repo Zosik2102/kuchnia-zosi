@@ -12,7 +12,7 @@
   const id = new URLSearchParams(location.search).get('id');
   const all = load();
   const heart = '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86C20 64 4 48 4 28C4 14 15 4 28 4c10 0 18 6 22 14C54 10 62 4 72 4c13 0 24 10 24 24c0 20-16 36-46 58Z" fill="#cfa0ab" stroke="#5a2e3c" stroke-width="3"/></svg>';
-  const win = (name, inner, cls = '') => `<section class="win ${cls}"><div class="bar"><span>${esc(name)}</span></div>${inner}</section>`;
+  const win = (name, inner, cls = '', close = '') => `<section class="win ${cls}"><div class="bar"><span>${esc(name)}</span>${close ? `<a class="close" href="${close}" aria-label="Zamknij przepis">✕</a>` : ''}</div>${inner}</section>`;
 
   // ── strona główna: karty i foldery ──
   const cards = document.querySelector('.cards');
@@ -45,8 +45,8 @@
       const groups = r.ingredients || [], steps = r.steps || [], tips = r.tips || [];
       const src = webUrl(r.source);
       view.innerHTML = `<div class="r-top">
-          ${win('przepis.txt', `<div class="in"><h1>${esc(r.title)}</h1><div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><p>${esc(r.intro)}</p></div>`)}
-          ${win('zdjecie.jpg', `<div class="ph">${photo(r) ? `<img src="${photo(r)}" alt="">` : heart}</div>`, 'r-photo')}
+          ${win('przepis.txt', `<div class="in"><h1>${esc(r.title)}</h1><div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><p>${esc(r.intro)}</p></div>`, '', prefix)}
+          ${win('zdjecie.jpg', `<div class="ph">${photo(r) ? `<img src="${photo(r)}" alt="">` : heart}</div>`, 'r-photo', prefix)}
         </div>
         <div class="tools"><div class="group"><button class="btn" data-print="color">Drukuj (kolor)</button><button class="btn light" data-print="eco">Drukuj (czarno-biało)</button></div>
           <div class="group end"><button class="btn light" id="wake" aria-pressed="false" hidden>☼ Nie gaś ekranu</button>${src ? `<a class="btn" href="${esc(src)}" target="_blank" rel="noopener">Oryginalny przepis ↗</a>` : ''}</div></div>

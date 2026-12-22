@@ -111,8 +111,9 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; }
 .taskbar .start { white-space: nowrap; }
 .form-win { max-width: 720px; margin: 30px auto 0; }
 /* formularz: wszystkie pola mają tę samą wysokość i te same krawędzie */
-.form-win .close { width: 22px; height: 22px; flex: none; padding: 0; font: 13px/1 var(--sans); color: var(--plum); background: #fff; border: 2px solid var(--plum); cursor: pointer; }
-.form-win > .bar::after { content: none; }
+.bar .close { display: grid; place-items: center; width: 22px; height: 22px; flex: none; padding: 0; font: 13px/1 var(--sans); color: var(--plum); text-decoration: none; background: #fff; border: 2px solid var(--plum); cursor: pointer; position: relative; }
+.bar .close::after { content: ''; position: absolute; inset: -10px; } /* większe pole dotyku */
+.bar:has(.close)::after { content: none; }
 form label { display: block; font: 20px/1.2 var(--pix); margin: 0 0 14px; }
 form input, form select, form textarea { display: block; width: 100%; min-width: 0; height: 44px; margin: 4px 0 0; font: 16px var(--sans); color: var(--plum); background: #fff; border: 2px solid var(--plum); border-radius: 0; padding: 8px 10px; }
 form textarea { height: auto; min-height: 68px; resize: vertical; }

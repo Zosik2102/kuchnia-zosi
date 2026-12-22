@@ -21,7 +21,7 @@ const catName = id => categories.find(c => c.id === id).name;
 // chromowane serce (ozdoba, ikona i zastępcze zdjęcie)
 const heart = (id = 'h') => `<svg viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#e6b9c6"/><stop offset=".45" stop-color="#8f6673"/><stop offset=".6" stop-color="#f8e7ed"/><stop offset=".8" stop-color="#b98996"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path d="M50 86C20 64 4 48 4 28C4 14 15 4 28 4c10 0 18 6 22 14C54 10 62 4 72 4c13 0 24 10 24 24c0 20-16 36-46 58Z" fill="url(#${id})" stroke="#5a2e3c" stroke-width="3"/><path d="M16 27c1-8 7-13 14-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
 const folderIcon = '<svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 8h22l6 6h30v33H3Z" fill="#eddae2" stroke="#5a2e3c" stroke-width="3"/><path d="M3 19h58v28H3Z" fill="#f8f4ee" stroke="#5a2e3c" stroke-width="3"/></svg>';
-const win = (name, inner, cls = '') => `<section class="win ${cls}"><div class="bar"><span>${esc(name)}</span></div>${inner}</section>`;
+const win = (name, inner, cls = '', close = '') => `<section class="win ${cls}"><div class="bar"><span>${esc(name)}</span>${close ? `<a class="close" href="${close}" aria-label="Zamknij przepis">✕</a>` : ''}</div>${inner}</section>`;
 
 // ── strony A5 ──
 const isWeb = r => r.source?.url.startsWith('http');
@@ -96,8 +96,8 @@ async function recipePages() {
     const tags = [catName(r.category), r.origin, r.servings, r.time].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
     const body = `${menubar(prefix)}<main class="wrap">
       <div class="r-top">
-        ${win(`${r.slug}.txt`, `<div class="in"><h1>${esc(r.title)}</h1><div class="tags">${tags}</div><p>${esc(r.intro)}</p></div>`)}
-        ${win(`${r.slug}.jpg`, `<div class="ph">${r.image ? `<img src="${prefix}img/${r.slug}.jpg" alt="${esc(r.title)}">` : heart('r')}</div>`, 'r-photo')}
+        ${win(`${r.slug}.txt`, `<div class="in"><h1>${esc(r.title)}</h1><div class="tags">${tags}</div><p>${esc(r.intro)}</p></div>`, '', prefix)}
+        ${win(`${r.slug}.jpg`, `<div class="ph">${r.image ? `<img src="${prefix}img/${r.slug}.jpg" alt="${esc(r.title)}">` : heart('r')}</div>`, 'r-photo', prefix)}
       </div>
       <div class="tools"><div class="group"><button class="btn" data-print="color">Drukuj (kolor)</button><button class="btn light" data-print="eco">Drukuj (czarno-biało)</button></div><div class="group end"><button class="btn light" id="wake" aria-pressed="false" hidden>☼ Nie gaś ekranu</button>${r.source ? `<a class="btn" href="${isWeb(r) ? '' : prefix}${esc(r.source.url)}" target="_blank" rel="noopener">Oryginalny przepis ↗</a>` : ''}</div></div>
       <div class="r-body">
