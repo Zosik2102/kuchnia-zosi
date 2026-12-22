@@ -1,5 +1,5 @@
 // Twoje przepisy. Nowy przepis = nowy obiekt w tablicy `recipes`, potem: npm run build
-// Pola opcjonalne: image (nazwa pliku z site-src/img bez .jpg), source ({ url, name }), origin, servings, tips.
+// Pola opcjonalne: image (nazwa pliku z site-src/img bez .jpg), photo ({ credit, url }), source ({ url, name }), origin, servings, tips.
 
 export const categories = [
   { id: 'sniadania', name: 'Śniadania' },
@@ -16,6 +16,8 @@ export const recipes = [
     title: 'Cynamonki',
     category: 'slodkie',
     time: 'ok. 2,5 godz.',
+    image: 'cynamonki',
+    photo: { credit: 'EvelynGiggles, CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Iced_cinnamon_rolls.jpg' },
     intro: 'Drożdżowe bułeczki z cynamonowym nadzieniem i polewą z serka śmietankowego.',
     ingredients: [
       { group: 'Ciasto', items: ['100 g masła', '380 ml mleka', '100 g białego cukru', '30 g świeżych drożdży', '2 jajka', '750 g mąki tortowej (np. extra Basia)', '100 g śmietanki 30% (do polania przed pieczeniem)'] },
@@ -44,6 +46,8 @@ export const recipes = [
     category: 'slodkie',
     origin: 'Przepis Babci Danki',
     time: 'ok. 30 min + studzenie',
+    image: 'wafelki',
+    photo: { credit: 'Technobulka, CC BY', url: 'https://commons.wikimedia.org/w/index.php?curid=73618001' },
     intro: 'Wafle przekładane domową masą kakaowo-kawową.',
     ingredients: [
       { group: null, items: ['wafle', '½ szklanki mleka', '1 szklanka cukru', '1 cukier waniliowy', '½ kostki margaryny Kasia (lub masła)', '1 łyżka kakao', '1 łyżka kawy rozpuszczalnej', '2 szklanki mleka w proszku', 'łyżka dżemu, powideł lub marmolady (opcjonalnie)'] },
@@ -62,6 +66,8 @@ export const recipes = [
     category: 'slodkie',
     servings: 'keksówka ok. 25 × 9 cm',
     time: '15 min + 1 godz. pieczenia',
+    image: 'chlebek-bananowy',
+    photo: { credit: 'AniaGotuje.pl', url: 'https://aniagotuje.pl/przepis/chlebek-bananowy' },
     intro: 'Wilgotne ciasto z bardzo dojrzałych bananów, bez miksera.',
     ingredients: [
       { group: 'Ciasto', items: ['3 duże, dojrzałe banany (ok. 350 g po rozgnieceniu, czyli 1,5 szklanki)', '1,5 szklanki mąki pszennej (240 g)', 'ok. 70 g masła (1/3 kostki) lub tyle samo oleju', '½ szklanki drobnego cukru (ok. 130 g)', '1 bardzo duże jajko lub 2 małe', '1 łyżeczka sody oczyszczonej', 'szczypta soli'] },

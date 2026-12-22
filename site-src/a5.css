@@ -54,3 +54,8 @@
 .a5.cover .siteqr { width: 32mm; height: 32mm; margin-top: 9mm; }
 .a5.cover .siteqr svg { width: 100%; height: 100%; display: block; }
 .a5.cover p.small { font-size: 1.15em; margin-top: 2mm; }
+.a5 .photo { margin-bottom: .5mm; }
+.a5 .credit { font: .85em 'VT323', monospace; text-align: right; margin-bottom: 2mm; }
+.m-eco .a5 .credit { display: none; }
+.a5 ul.ings li::before { top: calc(.5mm + .32em); width: .72em; height: .72em; }
+.a5 .photo.low { height: 34mm; }

@@ -23,6 +23,7 @@ const folderIcon = '<svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 8h22
 const win = (name, inner, cls = '') => `<section class="win ${cls}"><div class="bar"><span>${esc(name)}</span></div>${inner}</section>`;
 
 // ── strony A5 ──
+const fit = {}; // dobrane rozmiary czcionki, klucz: slug|strona
 const qr = async url => QRCode.toString(url, { type: 'svg', margin: 0, color: { dark: '#000', light: '#0000' } });
 const page = (cls, name, inner, attrs = '') => `<section class="a5 ${cls}" ${attrs}><div class="frame"><div class="bar"><span>${esc(name)}</span></div><div class="in">${inner}</div></div></section>`;
 const foot = (left, pg) => `<div class="foot">${left}<span class="pg">${pg}</span></div>`;
@@ -31,11 +32,12 @@ async function a5Pages(r, prefix, pageNo) {
   const ing = r.ingredients.map(g => `${g.group ? `<h3>${esc(g.group)}</h3>` : ''}<ul class="ings">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('');
   const src = r.source ? `<div class="qr">${await qr(r.source.url)}</div><span>Oryginał: ${esc(r.source.name)}</span>` : `<span>${esc(CONFIG.title)}</span>`;
   const tags = [r.origin, r.servings, r.time].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
+  const size = p => `data-key="${r.slug}|${p}" style="${fit[`${r.slug}|${p}`] ?? ''}"`;
   return [
-    page('p1', `${r.slug}.txt`, `<h1>${esc(r.title)}</h1><div class="tags">${tags}</div>${r.image ? `<div class="photo"><img src="${prefix}img/${r.slug}.jpg" alt=""></div>` : ''}
-      <div class="body"><p class="intro">${esc(r.intro)}</p><h2>Składniki</h2>${ing}</div>${foot(`<span>${esc(catName(r.category))}</span>`, pageNo ?? '1/2')}`),
+    page('p1', `${r.slug}.txt`, `<h1>${esc(r.title)}</h1><div class="tags">${tags}</div>${r.image ? `<div class="photo${r.ingredients.flatMap(g => g.items).length > 11 ? ' low' : ''}"><img src="${prefix}img/${r.slug}.jpg" alt=""></div>${r.photo ? `<div class="credit">fot. ${esc(r.photo.credit)}</div>` : ''}` : ''}
+      <div class="body"><p class="intro">${esc(r.intro)}</p><h2>Składniki</h2>${ing}</div>${foot(`<span>${esc(catName(r.category))}</span>`, pageNo ?? '1/2')}`, size(1)),
     page('p2', `${r.slug}.txt`, `<h1>${esc(r.title)}</h1><div class="body"><h2>Przygotowanie</h2><ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-      ${r.tips?.length ? `<div class="tipbox"><b>Wskazówki</b><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}<div class="notes"></div></div>${foot(src, pageNo ? pageNo + 1 : '2/2')}`),
+      ${r.tips?.length ? `<div class="tipbox"><b>Wskazówki</b><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}<div class="notes"></div></div>${foot(src, pageNo ? pageNo + 1 : '2/2')}`, size(2)),
   ];
 }
 
@@ -89,14 +91,13 @@ async function recipePages() {
     const body = `${menubar(prefix)}<main class="wrap">
       <div class="r-top">
         ${win(`${r.slug}.txt`, `<div class="in"><h1>${esc(r.title)}</h1><div class="tags">${tags}</div><p>${esc(r.intro)}</p></div>`)}
-        ${win(`${r.slug}.jpg`, `<div class="ph">${r.image ? `<img src="${prefix}img/${r.slug}.jpg" alt="${esc(r.title)}">` : heart('r')}</div>`, 'r-photo')}
+        ${win(`${r.slug}.jpg`, `<div class="ph">${r.image ? `<img src="${prefix}img/${r.slug}.jpg" alt="${esc(r.title)}">` : heart('r')}</div>${r.photo ? `<a class="credit" href="${esc(r.photo.url)}" target="_blank" rel="noopener">fot. ${esc(r.photo.credit)}</a>` : ''}`, 'r-photo')}
       </div>
-      <div class="tools"><button class="btn" data-print="color">Drukuj (kolor)</button><button class="btn light" data-print="eco">Drukuj (czarno-biało)</button><button class="btn light" id="wake" aria-pressed="false" hidden>☼ Nie gaś ekranu</button></div>
+      <div class="tools">${r.source ? `<a class="btn" href="${esc(r.source.url)}" target="_blank" rel="noopener">Oryginalny przepis ↗</a>` : ''}<button class="btn" data-print="color">Drukuj (kolor)</button><button class="btn light" data-print="eco">Drukuj (czarno-biało)</button><button class="btn light" id="wake" aria-pressed="false" hidden>☼ Nie gaś ekranu</button></div>
       <div class="r-body">
         ${win('skladniki.lst', `<div class="in ing"><h2>Składniki</h2><div class="progress"><i id="bar"></i></div><div class="have"><span id="have"></span><button id="reset">wyczyść</button></div>${ing}</div>`)}
         ${win('przygotowanie.doc', `<div class="in"><h2>Przygotowanie</h2><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-          ${r.tips?.length ? `<div class="tips"><h3>Wskazówki</h3><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
-          ${r.source ? `<a class="source" href="${esc(r.source.url)}" target="_blank" rel="noopener">Oryginalny przepis: ${esc(r.source.name)}</a>` : ''}</div>`)}
+          ${r.tips?.length ? `<div class="tips"><h3>Wskazówki</h3><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>`)}
       </div>
     </main>${taskbar(prefix)}
     <div class="print-root m-color"><div class="sheet">${(await a5Pages(r, prefix)).join('')}</div></div>`;
@@ -150,6 +151,7 @@ async function books() {
       }).map(el => el.querySelector('h1').textContent);
     }, mode);
     if (tooLong.length) console.warn('UWAGA, nie mieści się na stronie:', tooLong.join(', '));
+    Object.assign(fit, ...await p.evaluate(prev => [...document.querySelectorAll('.a5[data-key]')].map(el => ({ [el.dataset.key]: el.getAttribute('style') })), null));
     await p.pdf({ path: path.join(OUT, 'pdf', file), preferCSSPageSize: true, printBackground: true });
   }
   await browser.close();
@@ -202,8 +204,8 @@ for (const d of ['img', 'assets/fonts', 'pdf']) fs.mkdirSync(path.join(OUT, d), 
 assets();
 await images();
 indexPage();
+await books(); // najpierw książka: ustala rozmiary czcionek
 await recipePages();
-await books();
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 pwa();
 console.log('OK: przepisów', recipes.length);
