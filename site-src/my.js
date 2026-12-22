@@ -21,6 +21,8 @@
       cards.insertAdjacentHTML('beforeend', `<a class="card" data-cat="${esc(r.category)}" href="moj/?id=${encodeURIComponent(r.id)}"><div class="ph">${photo(r) ? `<img src="${photo(r)}" alt="">` : heart}</div>
         <div class="tx"><h3>${esc(r.title)}</h3><div class="meta">${esc(catName(r.category))}${r.time ? ' · ' + esc(r.time) : ''} · mój</div></div></a>`);
     }
+    const rank = c => categories.findIndex(x => x.id === c.dataset.cat);
+    cards.append(...[...cards.children].sort((a, b) => rank(a) - rank(b) || a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent, 'pl')));
     document.querySelectorAll('.folder[data-f]').forEach(f => {
       const n = [...cards.children].filter(c => f.dataset.f === 'all' || c.dataset.cat === f.dataset.f).length;
       const label = f.querySelector('span');

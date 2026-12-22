@@ -40,6 +40,10 @@
     update();
   }
 
+  // Komputer słucha ustawienia „poziomo”. Telefony je ignorują, więc tam obracamy zawartość (klasa phone).
+  if (matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('phone');
+  else if (document.querySelector('.print-root')) document.head.insertAdjacentHTML('beforeend', '<style>@page { size: A4 landscape }</style>');
+
   // drukowanie pojedynczego przepisu: kolor albo czarno-biało
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
     const root = document.querySelector('.print-root');

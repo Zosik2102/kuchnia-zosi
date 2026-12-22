@@ -13,7 +13,8 @@ const OUT = path.join(ROOT, 'docs');
 const CONFIG = { title: 'Kitchen Destruction', subtitle: 'Recipes for controlled chaos', url: 'https://zosik2102.github.io/kuchnia-zosi/' };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const ordered = categories.flatMap(c => recipes.filter(r => r.category === c.id));
+// w każdej kategorii alfabetycznie po nazwie
+const ordered = categories.flatMap(c => recipes.filter(r => r.category === c.id).sort((a, b) => a.title.localeCompare(b.title, 'pl')));
 if (ordered.length !== recipes.length) throw new Error('Któryś przepis ma nieznaną kategorię');
 const catName = id => categories.find(c => c.id === id).name;
 
@@ -54,7 +55,7 @@ const layout = ({ title, prefix, body, slug = '', extra = '', script = true }) =
 <link rel="stylesheet" href="${prefix}assets/fonts.css">
 <link rel="stylesheet" href="${prefix}assets/style.css">
 <link rel="stylesheet" href="${prefix}assets/a5.css">
-<style>@media print { @page { size: A4 landscape; margin: 0 } body { background: #fff; padding: 0; margin: 0; min-height: 0 } body > *:not(.print-root) { display: none !important } .print-root { display: block !important } }</style>${extra}
+<style>@media print { @page { margin: 0 } body { background: #fff; padding: 0; margin: 0; min-height: 0 } body > *:not(.print-root) { display: none !important } .print-root { display: block !important } }</style>${extra}
 </head>
 <body data-slug="${slug}">
 ${body}

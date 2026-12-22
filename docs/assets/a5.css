@@ -58,3 +58,16 @@
 .a5 ul.ings li::before { top: calc(.5mm + .32em); width: .72em; height: .72em; }
 .a5 .photo.low { height: 34mm; }
 .a5 .bar span::before, .a5 .bar span::after { height: 1.2mm; background: none; border-top: .25mm solid var(--rose, #9e6876); border-bottom: .25mm solid var(--rose, #9e6876); }
+
+/* Wydruk pojedynczego przepisu. Arkusz jest pomniejszony, żeby zostały marginesy drukarki.
+   Telefony drukują domyślnie pionowo, więc wtedy sami obracamy zawartość na całą kartkę. */
+@media print {
+  .print-root:has(> .sheet) { position: relative; width: 100%; height: 183mm; margin-top: 6mm; overflow: hidden; break-inside: avoid; }
+  .print-root > .sheet { position: absolute; left: 50%; top: 50%; zoom: .86; transform: translate(-50%, -50%); }
+  .print-root > .sheet .a5 { padding: 3mm 4mm; }
+  html.phone .print-root:has(> .sheet) { height: 182mm; margin-top: 2mm; }
+}
+@media print and (orientation: portrait) {
+  html.phone .print-root:has(> .sheet) { height: 258mm; margin-top: 5mm; }
+  html.phone .print-root > .sheet { transform: translate(-50%, -50%) rotate(90deg); }
+}
