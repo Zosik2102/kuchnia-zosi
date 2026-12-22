@@ -46,6 +46,10 @@
 
   // drukowanie pojedynczego przepisu: kolor albo czarno-biało
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
+    // telefon: gotowy PDF zamiast drukowania strony (własne przepisy nie mają PDF-a, więc drukują się po staremu)
+    const slug = document.body.dataset.slug;
+    if (slug && document.documentElement.classList.contains('phone'))
+      return window.open(`../../pdf/${slug}-${b.dataset.print === 'eco' ? 'czarno-bialy' : 'kolor'}.pdf`, '_blank');
     const root = document.querySelector('.print-root');
     root.classList.remove('m-color', 'm-eco');
     root.classList.add('m-' + b.dataset.print);

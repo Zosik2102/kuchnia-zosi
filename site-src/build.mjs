@@ -24,6 +24,7 @@ const folderIcon = '<svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 8h22
 const win = (name, inner, cls = '', close = '') => `<section class="win ${cls}"><div class="bar"><span>${esc(name)}</span>${close ? `<a class="close" href="${close}" aria-label="Zamknij przepis">✕</a>` : ''}</div>${inner}</section>`;
 
 // ── strony A5 ──
+const chrome = () => ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
 const isWeb = r => r.source?.url.startsWith('http');
 const fit = {}; // dobrane rozmiary czcionki, klucz: slug|strona
 const qr = async url => QRCode.toString(url, { type: 'svg', margin: 0, color: { dark: '#000', light: '#0000' } });
@@ -100,6 +101,7 @@ async function recipePages() {
         ${win(`${r.slug}.jpg`, `<div class="ph">${r.image ? `<img src="${prefix}img/${r.slug}.jpg" alt="${esc(r.title)}">` : heart('r')}</div>`, 'r-photo', prefix)}
       </div>
       <div class="tools"><div class="group"><button class="btn" data-print="color">Drukuj (kolor)</button><button class="btn light" data-print="eco">Drukuj (czarno-biało)</button></div><div class="group end"><button class="btn light" id="wake" aria-pressed="false" hidden>☼ Nie gaś ekranu</button>${r.source ? `<a class="btn" href="${isWeb(r) ? '' : prefix}${esc(r.source.url)}" target="_blank" rel="noopener">Oryginalny przepis ↗</a>` : ''}</div></div>
+      <p class="phone-hint">Na telefonie przycisk druku otwiera PDF. Wydrukuj go przez „Udostępnij” albo menu ⋮ → „Drukuj”.</p>
       <div class="r-body">
         ${win('skladniki.lst', `<div class="in ing"><h2>Składniki</h2><div class="progress"><i id="bar"></i></div><div class="have"><span id="have"></span><button id="reset">wyczyść</button></div>${ing}</div>`)}
         ${win('przygotowanie.doc', `<div class="in"><h2>Przygotowanie</h2><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -166,8 +168,7 @@ async function books() {
   const tmp = path.join(OUT, '_book.html');
   fs.writeFileSync(tmp, layout({ title: 'Książka', prefix: '', body: `<div class="print-root m-color" id="root">${all.join('')}</div>`, extra: css, script: false }).replace(/<style>@media print[\s\S]*?<\/style>/, ''));
 
-  const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
-  const browser = await puppeteer.launch({ executablePath: exe, headless: true });
+  const browser = await puppeteer.launch({ executablePath: chrome(), headless: true });
   const p = await browser.newPage();
   await p.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle0' });
   for (const [mode, file] of [['color', 'ksiazka-kolor.pdf'], ['eco', 'ksiazka-czarno-biala.pdf']]) {
@@ -192,6 +193,22 @@ async function books() {
   await browser.close();
   fs.rmSync(tmp);
   console.log('PDF-y gotowe, stron:', all.length);
+}
+
+// ── PDF każdego przepisu dla telefonów: ich przeglądarki ucinają wydruk strony, a PDF ma stały, poziomy układ jak na komputerze ──
+async function recipePdfs() {
+  const browser = await puppeteer.launch({ executablePath: chrome(), headless: true });
+  const p = await browser.newPage();
+  for (const r of ordered) {
+    await p.goto(pathToFileURL(path.join(OUT, 'przepis', r.slug, 'index.html')).href, { waitUntil: 'networkidle0' });
+    for (const [mode, name] of [['color', 'kolor'], ['eco', 'czarno-bialy']]) {
+      await p.evaluate(async m => { document.querySelector('.print-root').className = 'print-root m-' + m; await document.fonts.ready; }, mode);
+      const pdf = await p.pdf({ path: path.join(OUT, 'pdf', `${r.slug}-${name}.pdf`), preferCSSPageSize: true, printBackground: true });
+      const n = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+      if (n !== 1) console.warn('UWAGA, PDF ma stron:', n, r.slug, name);
+    }
+  }
+  await browser.close();
 }
 
 // ── pliki statyczne ──
@@ -242,6 +259,7 @@ await images();
 indexPage();
 await books(); // najpierw książka: ustala rozmiary czcionek
 await recipePages();
+await recipePdfs();
 ownPages();
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 pwa();
