@@ -62,7 +62,7 @@
 /* Wydruk pojedynczego przepisu. Arkusz jest pomniejszony, żeby zostały marginesy drukarki.
    Telefony drukują domyślnie pionowo, więc wtedy sami obracamy zawartość na całą kartkę. */
 @media print {
-  .print-root:has(> .sheet) { position: relative; width: 100%; height: 183mm; margin-top: 6mm; overflow: hidden; break-inside: avoid; }
+  .print-root:has(> .sheet) { position: relative; width: 100%; height: calc(100vh - 1mm); overflow: hidden; break-inside: avoid; }
   .print-root > .sheet { position: absolute; left: 50%; top: 50%; zoom: .86; transform: translate(-50%, -50%); }
   .print-root > .sheet .a5 { padding: 3mm 4mm; }
   html.phone .print-root:has(> .sheet) { height: 182mm; margin-top: 2mm; }
