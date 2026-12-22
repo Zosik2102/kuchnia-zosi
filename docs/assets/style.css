@@ -93,7 +93,6 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; }
   .desktop, .r-top, .r-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .heart { width: 64px; right: 4px; bottom: -34px; }
   .menubar { gap: 14px; }
-  .menubar .opt { display: none; }
   .folder { width: 30%; }
   .tools .btn { flex: 1 1 100%; }
 }

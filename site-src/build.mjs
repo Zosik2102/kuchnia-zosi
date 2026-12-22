@@ -64,7 +64,7 @@ ${script ? `<script>window.KD=${JSON.stringify({ site: CONFIG.title, prefix, cat
 <script src="${prefix}assets/app.js" defer></script>` : ''}
 </body></html>`;
 
-const menubar = home => `<nav class="menubar"><a href="${home || './'}">♥ ${esc(CONFIG.title)}</a><a href="${home}#przepisy">Przepisy</a><a href="${home}#druk">Druk</a><span class="right opt">smacznego ♥</span></nav>`;
+const menubar = home => `<nav class="menubar"><a href="${home || './'}">♥ ${esc(CONFIG.title)}</a><span class="right">smacznego ♥</span></nav>`;
 const taskbar = home => `<div class="taskbar"><a class="start" href="${home || './'}">♥ start</a><a class="add" href="${home}dodaj/">+ Dodaj przepis</a><span id="clock"></span></div>`;
 
 function indexPage() {
@@ -209,6 +209,7 @@ function assets() {
     }
   }
   fs.writeFileSync(path.join(OUT, 'assets/fonts.css'), css);
+  fs.cpSync(path.join(SRC, 'oryginaly'), path.join(OUT, 'oryginaly'), { recursive: true });
   for (const f of ['style.css', 'a5.css', 'app.js', 'my.js']) fs.copyFileSync(path.join(SRC, f), path.join(OUT, 'assets', f));
 }
 
