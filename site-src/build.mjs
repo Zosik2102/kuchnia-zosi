@@ -122,17 +122,20 @@ function ownPages() {
     <p class="note">Przepis zapisze się tylko na tym urządzeniu, w tej przeglądarce. Inni go nie zobaczą.</p>
     ${field('Tytuł', 'title', 'required')}
     <label>Kategoria<select name="category">${categories.map(c => `<option value="${c.id}"${c.id === 'slodkie' ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
-    <label>Opis<textarea name="intro" rows="2"></textarea></label>
+    <label>Opis<textarea name="intro" rows="3"></textarea></label>
     <div class="three">${field('Czas', 'time', 'placeholder="np. 30 min"')}${field('Porcje / forma', 'servings', 'placeholder="np. 4 porcje"')}${field('Skąd przepis', 'origin', 'placeholder="np. od babci"')}</div>
-    <label>Zdjęcie<input type="file" id="photo" accept="image/*"></label><div id="preview"></div><button type="button" class="more" id="nophoto" hidden>usuń zdjęcie</button>
+    <h2>Zdjęcie</h2>
+    <div class="box"><div id="preview"></div><label class="more file">Wybierz zdjęcie<input type="file" id="photo" accept="image/*"></label><button type="button" class="more" id="nophoto" hidden>Usuń zdjęcie</button></div>
     <h2>Składniki</h2><div id="groups"></div><button type="button" class="more" id="add-group">+ kategoria składników</button>
-    <h2>Przygotowanie</h2><div id="steps"></div><button type="button" class="more" id="add-step">+ punkt</button>
-    <h2>Wskazówki</h2><div id="tips"></div><button type="button" class="more" id="add-tip">+ wskazówka</button>
-    ${field('Źródło (link, opcjonalnie)', 'source', 'type="url" placeholder="https://..."')}
+    <h2>Przygotowanie</h2><div class="box"><div id="steps"></div><button type="button" class="more" id="add-step">+ punkt</button></div>
+    <h2>Wskazówki</h2><div class="box"><div id="tips"></div><button type="button" class="more" id="add-tip">+ wskazówka</button></div>
+    <h2>Źródło</h2>
+    ${field('Link (opcjonalnie)', 'source', 'type="url" placeholder="https://..."')}
     <p id="error" role="alert"></p>
-    <button class="btn" type="submit">Zapisz przepis</button>
+    <div class="actions"><button class="btn light" type="button" data-cancel>Anuluj</button><button class="btn" type="submit">Zapisz przepis</button></div>
   </form>`;
-  for (const [dir, title, main] of [['dodaj', 'Dodaj przepis', win('nowy_przepis.doc', form, 'form-win')], ['moj', 'Mój przepis', '<div id="mine"></div>']]) {
+  const formWin = `<section class="win form-win"><div class="bar"><span>nowy_przepis.doc</span><button type="button" class="close" data-cancel aria-label="Zamknij bez zapisywania">✕</button></div>${form}</section>`;
+  for (const [dir, title, main] of [['dodaj', 'Dodaj przepis', formWin], ['moj', 'Mój przepis', '<div id="mine"></div>']]) {
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });
     const body = `${menubar(prefix)}<main class="wrap">${main}</main>${taskbar(prefix)}${dir === 'moj' ? '<div class="print-root m-color"></div>' : ''}`;
     fs.writeFileSync(path.join(OUT, dir, 'index.html'), layout({ title: `${title} · ${CONFIG.title}`, prefix, body }));
@@ -206,7 +209,6 @@ function assets() {
     }
   }
   fs.writeFileSync(path.join(OUT, 'assets/fonts.css'), css);
-  fs.cpSync(path.join(SRC, 'oryginaly'), path.join(OUT, 'oryginaly'), { recursive: true });
   for (const f of ['style.css', 'a5.css', 'app.js', 'my.js']) fs.copyFileSync(path.join(SRC, f), path.join(OUT, 'assets', f));
 }
 

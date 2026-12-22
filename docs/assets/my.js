@@ -129,7 +129,7 @@
   const group = (g = { group: '', items: [''] }) => {
     const box = document.createElement('fieldset');
     box.className = 'group-box';
-    box.innerHTML = '<div class="row"><input class="gname" placeholder="Kategoria składników, np. Ciasto (opcjonalnie)" aria-label="nazwa kategorii składników"><button type="button" class="x" aria-label="usuń kategorię">✕</button></div><div class="items"></div><button type="button" class="more">+ składnik</button>';
+    box.innerHTML = '<div class="row"><input class="gname" placeholder="Grupa, np. Ciasto" aria-label="nazwa kategorii składników"><button type="button" class="x" aria-label="usuń kategorię">✕</button></div><div class="items"></div><button type="button" class="more">+ składnik</button>';
     box.querySelector('.gname').value = g.group || '';
     box.querySelector('.x').addEventListener('click', () => box.remove());
     const items = box.querySelector('.items');
@@ -140,7 +140,7 @@
 
   const preview = () => { $('#preview').innerHTML = image ? `<img src="${image}" alt="podgląd zdjęcia">` : ''; $('#nophoto').hidden = !image; };
   for (const f of ['title', 'intro', 'time', 'servings', 'origin', 'source']) if (old) form.elements[f].value = old[f] || '';
-  if (old) { form.elements.category.value = old.category; document.getElementById('heading').textContent = 'Edytuj przepis'; }
+  if (old) { form.elements.category.value = categories.some(c => c.id === old.category) ? old.category : 'slodkie'; document.getElementById('heading').textContent = 'Edytuj przepis'; }
   (old?.ingredients?.length ? old.ingredients : [undefined]).forEach(g => group(g));
   (old?.steps?.length ? old.steps : ['']).forEach(t => row($('#steps'), t, 'co zrobić', true));
   (old?.tips || []).forEach(t => row($('#tips'), t, 'wskazówka', true));
@@ -168,6 +168,15 @@
     } catch { alert('Nie udało się otworzyć tego zdjęcia. Spróbuj pliku JPG lub PNG.'); }
   });
   $('#nophoto').addEventListener('click', () => { image = ''; $('#photo').value = ''; preview(); });
+
+  // Anuluj i ✕: wychodzimy bez zapisywania (pytamy tylko, gdy coś już zostało zmienione)
+  let dirty = false;
+  form.addEventListener('input', () => (dirty = true));
+  form.addEventListener('click', e => { if (e.target.closest('.x, .more')) dirty = true; });
+  document.querySelectorAll('[data-cancel]').forEach(btn => btn.addEventListener('click', () => {
+    if (dirty && !confirm('Zamknąć bez zapisywania? Wpisane rzeczy przepadną.')) return;
+    location.href = old ? `${prefix}moj/?id=${encodeURIComponent(old.id)}` : prefix;
+  }));
 
   form.addEventListener('submit', e => {
     e.preventDefault();

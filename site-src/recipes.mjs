@@ -1,12 +1,9 @@
 // Twoje przepisy. Nowy przepis = nowy obiekt w tablicy `recipes`, potem: npm run build
 // Pola opcjonalne: image (nazwa pliku z site-src/img bez .jpg), source ({ url, name }), origin, servings, tips.
 
+// Tylko kategorie, których używamy. Nową dopisujemy, gdy pojawi się z niej przepis, np. { id: 'zupy', name: 'Zupy' }.
 export const categories = [
-  { id: 'sniadania', name: 'Śniadania' },
-  { id: 'zupy', name: 'Zupy' },
   { id: 'dania-glowne', name: 'Dania główne' },
-  { id: 'salatki', name: 'Sałatki' },
-  { id: 'przekaski', name: 'Przekąski' },
   { id: 'slodkie', name: 'Słodkie' },
 ];
 
@@ -17,7 +14,6 @@ export const recipes = [
     category: 'slodkie',
     time: 'ok. 2,5 godz.',
     image: 'cynamonki',
-    source: { url: 'oryginaly/cynamonki.pdf', name: 'PDF' },
     intro: 'Drożdżowe bułeczki z cynamonowym nadzieniem i polewą z serka śmietankowego.',
     ingredients: [
       { group: 'Ciasto', items: ['100 g masła', '380 ml mleka', '100 g białego cukru', '30 g świeżych drożdży', '2 jajka', '750 g mąki tortowej (np. extra Basia)', '100 g śmietanki 30% (do polania przed pieczeniem)'] },
@@ -47,7 +43,6 @@ export const recipes = [
     origin: 'Przepis Babci Danki',
     time: 'ok. 30 min + studzenie',
     image: 'wafelki',
-    source: { url: 'oryginaly/wafelki-babci-danki.pdf', name: 'PDF' },
     intro: 'Wafle przekładane domową masą kakaowo-kawową.',
     ingredients: [
       { group: null, items: ['wafle', '½ szklanki mleka', '1 szklanka cukru', '1 cukier waniliowy', '½ kostki margaryny Kasia (lub masła)', '1 łyżka kakao', '1 łyżka kawy rozpuszczalnej', '2 szklanki mleka w proszku', 'łyżka dżemu, powideł lub marmolady (opcjonalnie)'] },

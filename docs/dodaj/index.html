@@ -11,22 +11,24 @@
 <style>@media print { @page { margin: 0 } body { background: #fff; padding: 0; margin: 0; min-height: 0 } body > *:not(.print-root) { display: none !important } .print-root { display: block !important } }</style>
 </head>
 <body data-slug="">
-<nav class="menubar"><a href="../">♥ Kitchen Destruction</a><a href="../#przepisy">Przepisy</a><a href="../#druk">Druk</a><span class="right opt">smacznego ♥</span></nav><main class="wrap"><section class="win form-win"><div class="bar"><span>nowy_przepis.doc</span></div><form id="form" class="in" novalidate>
+<nav class="menubar"><a href="../">♥ Kitchen Destruction</a><a href="../#przepisy">Przepisy</a><a href="../#druk">Druk</a><span class="right opt">smacznego ♥</span></nav><main class="wrap"><section class="win form-win"><div class="bar"><span>nowy_przepis.doc</span><button type="button" class="close" data-cancel aria-label="Zamknij bez zapisywania">✕</button></div><form id="form" class="in" novalidate>
     <h1 id="heading">Dodaj przepis</h1>
     <p class="note">Przepis zapisze się tylko na tym urządzeniu, w tej przeglądarce. Inni go nie zobaczą.</p>
     <label>Tytuł<input name="title" required></label>
-    <label>Kategoria<select name="category"><option value="sniadania">Śniadania</option><option value="zupy">Zupy</option><option value="dania-glowne">Dania główne</option><option value="salatki">Sałatki</option><option value="przekaski">Przekąski</option><option value="slodkie" selected>Słodkie</option></select></label>
-    <label>Opis<textarea name="intro" rows="2"></textarea></label>
+    <label>Kategoria<select name="category"><option value="dania-glowne">Dania główne</option><option value="slodkie" selected>Słodkie</option></select></label>
+    <label>Opis<textarea name="intro" rows="3"></textarea></label>
     <div class="three"><label>Czas<input name="time" placeholder="np. 30 min"></label><label>Porcje / forma<input name="servings" placeholder="np. 4 porcje"></label><label>Skąd przepis<input name="origin" placeholder="np. od babci"></label></div>
-    <label>Zdjęcie<input type="file" id="photo" accept="image/*"></label><div id="preview"></div><button type="button" class="more" id="nophoto" hidden>usuń zdjęcie</button>
+    <h2>Zdjęcie</h2>
+    <div class="box"><div id="preview"></div><label class="more file">Wybierz zdjęcie<input type="file" id="photo" accept="image/*"></label><button type="button" class="more" id="nophoto" hidden>Usuń zdjęcie</button></div>
     <h2>Składniki</h2><div id="groups"></div><button type="button" class="more" id="add-group">+ kategoria składników</button>
-    <h2>Przygotowanie</h2><div id="steps"></div><button type="button" class="more" id="add-step">+ punkt</button>
-    <h2>Wskazówki</h2><div id="tips"></div><button type="button" class="more" id="add-tip">+ wskazówka</button>
-    <label>Źródło (link, opcjonalnie)<input name="source" type="url" placeholder="https://..."></label>
+    <h2>Przygotowanie</h2><div class="box"><div id="steps"></div><button type="button" class="more" id="add-step">+ punkt</button></div>
+    <h2>Wskazówki</h2><div class="box"><div id="tips"></div><button type="button" class="more" id="add-tip">+ wskazówka</button></div>
+    <h2>Źródło</h2>
+    <label>Link (opcjonalnie)<input name="source" type="url" placeholder="https://..."></label>
     <p id="error" role="alert"></p>
-    <button class="btn" type="submit">Zapisz przepis</button>
+    <div class="actions"><button class="btn light" type="button" data-cancel>Anuluj</button><button class="btn" type="submit">Zapisz przepis</button></div>
   </form></section></main><div class="taskbar"><a class="start" href="../">♥ start</a><a class="add" href="../dodaj/">+ Dodaj przepis</a><span id="clock"></span></div>
-<script>window.KD={"site":"Kitchen Destruction","prefix":"../","categories":[{"id":"sniadania","name":"Śniadania"},{"id":"zupy","name":"Zupy"},{"id":"dania-glowne","name":"Dania główne"},{"id":"salatki","name":"Sałatki"},{"id":"przekaski","name":"Przekąski"},{"id":"slodkie","name":"Słodkie"}]}</script>
+<script>window.KD={"site":"Kitchen Destruction","prefix":"../","categories":[{"id":"dania-glowne","name":"Dania główne"},{"id":"slodkie","name":"Słodkie"}]}</script>
 <script src="../assets/my.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </body></html>
