@@ -97,3 +97,4 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; }
   .folder { width: 30%; }
   .tools .btn { flex: 1 1 100%; }
 }
+.hello .subtitle { font: 26px var(--pix); color: var(--rose); }

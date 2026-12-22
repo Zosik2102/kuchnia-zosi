@@ -10,7 +10,7 @@ import { recipes, categories } from './recipes.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'site-src');
 const OUT = path.join(ROOT, 'docs');
-const CONFIG = { title: 'Kuchnia Zosi', subtitle: 'Sprawdzone przepisy, które naprawdę gotuję.', url: 'https://zosik2102.github.io/kuchnia-zosi/' };
+const CONFIG = { title: 'Kitchen Destruction', subtitle: 'Recipes for controlled chaos', url: 'https://zosik2102.github.io/kuchnia-zosi/' };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ordered = categories.flatMap(c => recipes.filter(r => r.category === c.id));
@@ -69,7 +69,7 @@ function indexPage() {
     <div class="tx"><h3>${esc(r.title)}</h3><div class="meta">${esc(catName(r.category))} · ${esc(r.time)}</div></div></a>`).join('');
   const body = `${menubar('')}<main class="wrap">
     <div class="desktop">
-      ${win('witaj.txt', `<div class="in hello"><h1>${esc(CONFIG.title)}</h1><p>${esc(CONFIG.subtitle)} Odhaczaj to, co już masz, drukuj i gotuj.</p></div>`)}
+      ${win('witaj.txt', `<div class="in hello"><h1>${esc(CONFIG.title)}</h1><p class="subtitle" lang="en">${esc(CONFIG.subtitle)}</p></div>`)}
       <div class="side"><div class="heart">${heart('deco')}</div>
         <div id="druk">${win('drukuj_ksiazke.exe', `<div class="in stack"><h2>Cała książka do druku</h2><a class="btn" href="pdf/ksiazka-kolor.pdf">Kolorowa (PDF)</a><a class="btn light" href="pdf/ksiazka-czarno-biala.pdf">Czarno-biała (PDF)</a></div>`)}</div>
       </div>
@@ -120,7 +120,7 @@ async function books() {
   }
   const siteQr = await qr(CONFIG.url);
   const all = [
-    page('cover', 'witaj.txt', `<div class="big">${heart('cov')}</div><h1>${esc(CONFIG.title)}</h1><p>sprawdzone przepisy</p><div class="siteqr">${siteQr}</div><p class="small">wersja mobilna</p>`),
+    page('cover', 'witaj.txt', `<div class="big">${heart('cov')}</div><h1>${esc(CONFIG.title)}</h1><p lang="en">${esc(CONFIG.subtitle)}</p><div class="siteqr">${siteQr}</div><p class="small">wersja mobilna</p>`),
     lines(2),
     page('toc', 'spis_tresci.doc', `<h1>Spis treści</h1><div class="body">${toc}</div>${foot(`<span>${esc(CONFIG.title)}</span>`, 3)}`),
     lines(4), ...pages, lines(pg),
